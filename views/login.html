@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Login · Poom ComputerShop</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0812;
+    --card: #191430;
+    --accent: #d4af6a;
+    --accent2: #b85c7d;
+    --text: #f2ede1;
+    --muted: #9c92b3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 30% 20%, rgba(184,92,125,.15), transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212,175,106,.12), transparent 50%),
+                var(--bg);
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+    color: var(--text);
+    padding: 20px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 18px;
+    padding: 44px 36px;
+    width: 100%; max-width: 380px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+  .logo {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 1.5rem; font-weight: 700;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+  .sub { color: var(--muted); font-size: .85rem; margin-bottom: 28px; }
+  label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 8px; }
+  input {
+    width: 100%; padding: 13px 16px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px; color: var(--text);
+    font-family: inherit; font-size: .95rem;
+    outline: none; transition: border-color .25s;
+  }
+  input:focus { border-color: var(--accent); }
+  button {
+    width: 100%; margin-top: 20px; padding: 13px;
+    border: none; border-radius: 10px; cursor: pointer;
+    font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: .95rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: var(--text);
+    box-shadow: 0 4px 20px rgba(212,175,106,.25);
+    transition: transform .2s, box-shadow .2s;
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(184,92,125,.4); }
+  .error {
+    background: rgba(184,92,125,.15);
+    border: 1px solid rgba(184,92,125,.4);
+    color: #ffd9e4;
+    padding: 10px 14px; border-radius: 8px;
+    font-size: .85rem; margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">⚡ Poom ComputerShop</div>
+    <div class="sub">เข้าสู่ระบบหลังบ้านเพื่อดูรายการสั่งซื้อ</div>
+    <div id="errorBox" class="error" style="display:none;">รหัสผ่านไม่ถูกต้อง ลองใหม่อีกครั้ง</div>
+    <form method="POST" action="/admin/login">
+      <label for="password">รหัสผ่าน Admin</label>
+      <input type="password" id="password" name="password" placeholder="••••••••" required autofocus />
+      <button type="submit">เข้าสู่ระบบ</button>
+    </form>
+  </div>
+  <script>
+    if (new URLSearchParams(location.search).get('error')) {
+      document.getElementById('errorBox').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

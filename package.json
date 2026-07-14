@@ -1,0 +1,16 @@
+{
+  "name": "poom-computershop-backend",
+  "version": "1.0.0",
+  "description": "หลังบ้านสำหรับ Poom ComputerShop - รับออเดอร์จากหน้าเว็บ + หน้า Admin ดูรายการสั่งซื้อ",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0"
+  }
+}

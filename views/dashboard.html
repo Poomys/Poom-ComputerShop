@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin · Poom ComputerShop</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0812;
+    --surface: #110d1e;
+    --card: #191430;
+    --accent: #d4af6a;
+    --accent2: #b85c7d;
+    --accent3: #2fa889;
+    --text: #f2ede1;
+    --muted: #9c92b3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+    min-height: 100vh;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 32px;
+    background: var(--surface);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    flex-wrap: wrap; gap: 12px;
+  }
+  .logo {
+    font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 1.2rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  #liveDot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent3); box-shadow: 0 0 8px var(--accent3);
+    display: inline-block; animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+  a.logout {
+    color: var(--muted); text-decoration: none; font-size: .85rem;
+    border: 1px solid rgba(255,255,255,.15); padding: 8px 16px; border-radius: 8px;
+    transition: border-color .25s, color .25s;
+  }
+  a.logout:hover { border-color: var(--accent2); color: var(--text); }
+
+  main { padding: 28px 32px; max-width: 1200px; margin: 0 auto; }
+
+  .stats-row { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+  .stat-card {
+    background: var(--card); border: 1px solid rgba(255,255,255,.06);
+    border-radius: 14px; padding: 18px 24px; min-width: 140px; flex: 1;
+  }
+  .stat-num { font-family: 'Chakra Petch', sans-serif; font-size: 1.8rem; font-weight: 700; }
+  .stat-label { color: var(--muted); font-size: .8rem; margin-top: 4px; }
+
+  .filter-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 8px 18px; border-radius: 50px; cursor: pointer;
+    background: transparent; border: 1px solid rgba(255,255,255,.15);
+    color: var(--muted); font-size: .85rem; transition: all .25s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-color: transparent; color: var(--text); font-weight: 600;
+  }
+
+  .table-wrap {
+    background: var(--card); border: 1px solid rgba(255,255,255,.06);
+    border-radius: 16px; overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 14px 16px; font-size: .88rem; vertical-align: top; }
+  th {
+    background: rgba(255,255,255,.03); color: var(--muted);
+    font-weight: 500; font-size: .78rem; letter-spacing: .5px; text-transform: uppercase;
+  }
+  tbody tr { border-top: 1px solid rgba(255,255,255,.05); transition: background .2s; }
+  tbody tr:hover { background: rgba(255,255,255,.02); }
+  .detail-cell { max-width: 320px; white-space: pre-wrap; color: var(--text); }
+  .time-cell { color: var(--muted); white-space: nowrap; }
+  .type-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 6px;
+    font-size: .72rem; font-weight: 600;
+  }
+  .type-product { background: rgba(212,175,106,.15); color: var(--accent); }
+  .type-contact { background: rgba(184,92,125,.15); color: #e396b0; }
+
+  select.status-select {
+    padding: 6px 10px; border-radius: 8px;
+    background: var(--surface); color: var(--text);
+    border: 1px solid rgba(255,255,255,.15); font-family: inherit; font-size: .82rem;
+    cursor: pointer;
+  }
+  .status-new { border-color: var(--accent) !important; color: var(--accent) !important; }
+  .status-contacted { border-color: var(--accent2) !important; color: var(--accent2) !important; }
+  .status-done { border-color: var(--accent3) !important; color: var(--accent3) !important; }
+
+  .del-btn {
+    background: none; border: none; color: var(--muted); cursor: pointer;
+    font-size: .8rem; text-decoration: underline; padding: 0;
+  }
+  .del-btn:hover { color: #e08a8a; }
+
+  .empty-state {
+    text-align: center; padding: 60px 20px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⚡ Poom ComputerShop · Admin</div>
+  <div class="header-right">
+    <span><span id="liveDot"></span> <span style="color:var(--muted); font-size:.8rem;">อัปเดตอัตโนมัติ</span></span>
+    <a class="logout" href="/admin/logout">ออกจากระบบ</a>
+  </div>
+</header>
+
+<main>
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-label">ออเดอร์ทั้งหมด</div></div>
+    <div class="stat-card"><div class="stat-num" id="statNew" style="color:var(--accent);">0</div><div class="stat-label">ใหม่ (ยังไม่ติดต่อ)</div></div>
+    <div class="stat-card"><div class="stat-num" id="statContacted" style="color:var(--accent2);">0</div><div class="stat-label">ติดต่อแล้ว</div></div>
+    <div class="stat-card"><div class="stat-num" id="statDone" style="color:var(--accent3);">0</div><div class="stat-label">เสร็จสิ้น</div></div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">ทั้งหมด</button>
+    <button class="filter-btn" data-filter="new">ใหม่</button>
+    <button class="filter-btn" data-filter="contacted">ติดต่อแล้ว</button>
+    <button class="filter-btn" data-filter="done">เสร็จสิ้น</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>เวลา</th>
+          <th>ประเภท</th>
+          <th>ชื่อ</th>
+          <th>เบอร์โทร</th>
+          <th>รายละเอียด</th>
+          <th>สถานะ</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="ordersBody"></tbody>
+    </table>
+    <div class="empty-state" id="emptyState" style="display:none;">ยังไม่มีออเดอร์เข้ามา</div>
+  </div>
+</main>
+
+<script>
+  let allOrders = [];
+  let currentFilter = 'all';
+
+  function timeAgo(iso) {
+    const d = new Date(iso);
+    return d.toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  function render() {
+    const body = document.getElementById('ordersBody');
+    const empty = document.getElementById('emptyState');
+    const filtered = currentFilter === 'all' ? allOrders : allOrders.filter(o => o.status === currentFilter);
+
+    document.getElementById('statTotal').textContent = allOrders.length;
+    document.getElementById('statNew').textContent = allOrders.filter(o => o.status === 'new').length;
+    document.getElementById('statContacted').textContent = allOrders.filter(o => o.status === 'contacted').length;
+    document.getElementById('statDone').textContent = allOrders.filter(o => o.status === 'done').length;
+
+    if (filtered.length === 0) {
+      body.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+
+    body.innerHTML = filtered.map(o => `
+      <tr>
+        <td class="time-cell">${timeAgo(o.createdAt)}</td>
+        <td><span class="type-badge ${o.type === 'contact' ? 'type-contact' : 'type-product'}">${o.type === 'contact' ? 'ติดต่อ' : 'สินค้า'}</span></td>
+        <td>${escapeHtml(o.name)}</td>
+        <td>${escapeHtml(o.phone)}</td>
+        <td class="detail-cell">${escapeHtml(o.detail)}</td>
+        <td>
+          <select class="status-select status-${o.status}" data-id="${o.id}">
+            <option value="new" ${o.status === 'new' ? 'selected' : ''}>ใหม่</option>
+            <option value="contacted" ${o.status === 'contacted' ? 'selected' : ''}>ติดต่อแล้ว</option>
+            <option value="done" ${o.status === 'done' ? 'selected' : ''}>เสร็จสิ้น</option>
+          </select>
+        </td>
+        <td><button class="del-btn" data-id="${o.id}">ลบ</button></td>
+      </tr>
+    `).join('');
+
+    body.querySelectorAll('.status-select').forEach(sel => {
+      sel.addEventListener('change', async (e) => {
+        const id = e.target.dataset.id;
+        const status = e.target.value;
+        e.target.className = 'status-select status-' + status;
+        await fetch('/api/orders/' + id, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status })
+        });
+        const o = allOrders.find(x => x.id == id);
+        if (o) o.status = status;
+        render();
+      });
+    });
+
+    body.querySelectorAll('.del-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        const id = e.target.dataset.id;
+        if (!confirm('ลบรายการนี้ใช่ไหม?')) return;
+        await fetch('/api/orders/' + id, { method: 'DELETE' });
+        allOrders = allOrders.filter(o => o.id != id);
+        render();
+      });
+    });
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str == null ? '' : String(str);
+    return div.innerHTML;
+  }
+
+  async function loadOrders() {
+    try {
+      const res = await fetch('/api/orders');
+      if (res.status === 401) { location.href = '/admin/login'; return; }
+      const data = await res.json();
+      allOrders = data.orders || [];
+      render();
+    } catch (err) {
+      console.error('โหลดออเดอร์ไม่สำเร็จ', err);
+    }
+  }
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      render();
+    });
+  });
+
+  loadOrders();
+  setInterval(loadOrders, 10000); // ดึงข้อมูลใหม่ทุก 10 วินาที
+</script>
+</body>
+</html>
